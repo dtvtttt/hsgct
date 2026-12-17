@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DTV edu — Thư viện 100 Đề HSG Cấp Tỉnh (Google Drive)</title>
+  <style>
+    :root {
+      --navy: #0a2463;
+      --navy-2: #12347f;
+      --teal: #0d7c7b;
+      --teal-hover: #0a6362;
+      --teal-soft: #e6f5f4;
+      --blue-soft: #eef3ff;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #526277;
+      --shadow: 0 2px 10px rgba(10, 36, 99, 0.06);
+      --shadow-hover: 0 10px 24px rgba(10, 36, 99, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .hero {
+      background: linear-gradient(125deg, var(--navy) 0%, #0d4b7a 55%, var(--teal) 100%);
+      color: #fff;
+      padding: 26px 20px 22px;
+      box-shadow: 0 4px 16px rgba(10, 36, 99, 0.16);
+    }
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.16);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: clamp(20px, 2.8vw, 27px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      color: rgba(255,255,255,0.88);
+      font-size: 14px;
+      max-width: 680px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+    .btn-folder {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-folder:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+    }
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 640px) {
+      .search-row { grid-template-columns: 1fr; }
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 38px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--teal);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(13, 124, 123, 0.12);
+    }
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      padding: 2px 6px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 150px;
+      flex: 1 1 150px;
+    }
+    .filter-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .filter-select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #f8fafc;
+      outline: none;
+      cursor: pointer;
+    }
+    .filter-select:focus {
+      border-color: var(--teal);
+      background: #fff;
+    }
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #edf2f7;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: #b7c8df;
+    }
+    .card.is-done {
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #ffffff 0%, #f6fefb 100%);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-year { background: var(--navy); color: #fff; }
+    .badge-cat { background: var(--teal-soft); color: var(--teal); }
+    .badge-cat.vao10 { background: var(--blue-soft); color: var(--navy-2); }
+    .badge-cat.gvg { background: var(--amber-soft); color: var(--amber-text); }
+    .badge-cat.huyen { background: #f3e8ff; color: #6b21a8; }
+    .card-icons {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #64748b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .icon-btn.done-active { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .icon-btn.fav-active { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 5px;
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .card-file {
+      font-size: 11.5px;
+      color: #7c8aa0;
+      word-break: break-word;
+      background: #f8fafc;
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px dashed #dde5ef;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { background: var(--teal); }
+    .btn-dl {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #b8e3e1;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .btn-dl:hover {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+    .empty {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 42px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 48, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: min(1040px, 100%);
+      height: min(90vh, 860px);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+    }
+    .modal-info { min-width: 220px; flex: 1; }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .modal-file {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+    .modal-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .m-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .m-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .m-btn.done-active { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .m-btn.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .m-btn.primary:hover { background: var(--teal-hover); }
+    .m-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 20px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .m-close:hover { background: #fee2e2; color: #b91c1c; }
+    .modal-body {
+      flex: 1;
+      background: #e2e8f0;
+      position: relative;
+    }
+    .modal-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+    .reset-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      height: 40px;
+    }
+    .reset-btn:hover { border-color: var(--navy); color: var(--navy); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="brand-row">
+          <span class="brand-badge">DTV</span>
+          <h1>Thư viện 100 Đề HSG Cấp Tỉnh</h1>
+        </div>
+        <p class="hero-sub">Tổng hợp đề thi HSG Sinh học / KHTN cấp tỉnh, vào 10 chuyên và đề thi thử — mở xem trực tuyến và tải thẳng từ Google Drive.</p>
+      </div>
+      <div class="hero-actions">
+        <span class="stat-pill" id="doneStat">Đã làm: 0 / 100</span>
+        <span class="stat-pill" id="favStat">Đã lưu: 0</span>
+        <a class="btn-folder" href="https://drive.google.com/drive/folders/1in_L_QLHXMu5YBwSa0FB9bh6P9XQyaUQ" target="_blank" rel="noopener">Mở thư mục Drive ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="Tìm nhanh theo tên đề, tỉnh thành, năm học (không cần dấu)..." />
+          <button id="clearSearch" class="clear-search" title="Xóa tìm kiếm">✕</button>
+        </div>
+        <button id="resetBtn" class="reset-btn">Đặt lại bộ lọc</button>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label for="provinceFilter">Tỉnh / Trường</label>
+          <select id="provinceFilter" class="filter-select">
+            <option value="">Tất cả địa phương</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="yearFilter">Năm học</label>
+          <select id="yearFilter" class="filter-select">
+            <option value="">Tất cả năm học</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="catFilter">Phân loại</label>
+          <select id="catFilter" class="filter-select">
+            <option value="">Tất cả loại đề</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="progressFilter">Tiến độ</label>
+          <select id="progressFilter" class="filter-select">
+            <option value="">Tất cả</option>
+            <option value="done">Đã đánh dấu làm</option>
+            <option value="todo">Chưa làm</option>
+            <option value="fav">Đã lưu yêu thích</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="sortFilter">Sắp xếp</label>
+          <select id="sortFilter" class="filter-select">
+            <option value="newest">Mới nhất trước</option>
+            <option value="oldest">Cũ nhất trước</option>
+            <option value="province">Theo tỉnh (A–Z)</option>
+            <option value="size">Dung lượng lớn nhất</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-pills" id="quickPills"></div>
+    </section>
+
+    <div class="status-bar">
+      <div id="resultCount">Đang hiển thị 100 / 100 đề thi</div>
+      <div class="source-tag">● Nguồn mở: Google Drive (trực tiếp)</div>
+    </div>
+
+    <section class="grid" id="examGrid"></section>
+
+    <p class="footer-note">DTV edu · Học liệu số &amp; Thư viện đề thi · Mẹo: bật chia sẻ <strong>Bất kỳ ai có đường liên kết → Người xem</strong> cho thư mục Drive để học sinh mở không cần xin quyền.</p>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-info">
+          <div class="badges" id="modalBadges"></div>
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-file" id="modalFile"></div>
+        </div>
+        <div class="modal-btns">
+          <button class="m-btn" id="modalDoneBtn">✓ Đánh dấu đã làm</button>
+          <a class="m-btn" id="modalOpenBtn" target="_blank" rel="noopener">↗ Mở tab mới</a>
+          <a class="m-btn primary" id="modalDlBtn" target="_blank" rel="noopener">↓ Tải PDF</a>
+          <button class="m-close" id="modalCloseBtn" title="Đóng">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="modalIframe" class="modal-iframe" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EXAMS = [{"id":"1SWjMOCOiQpkAetKIkZT-r5uWP-Rj8HVn","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2026 - 2027 TỈNH THANH HÓA.pdf","year":"2026 - 2027","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"610 KB","sizeBytes":624881,"hasHdc":false},{"id":"1FnY9id8WxhSxb0mc1rflVyK8QMgNwtd0","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2025 - 2026 TỈNH THANH HÓA - HSG.pdf","year":"2025 - 2026","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"1,51 MB","sizeBytes":1579943,"hasHdc":false},{"id":"18C_TfSaWW9uQQXOAdwaxSUMqL8D10C6o","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2024 - 2025 vào 10 Lam Sơn.pdf","year":"2024 - 2025","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"598 KB","sizeBytes":612286,"hasHdc":false},{"id":"1qAb3MHirNhaBD5ILMgpqRozg3pKIJ30P","title":"Đề thi vào 10 Chuyên Bắc Giang","filename":"2024 - 2025 vào 10 Bắc Giang.pdf","year":"2024 - 2025","province":"Bắc Giang","category":"Vào 10 Chuyên","size":"285 KB","sizeBytes":292265,"hasHdc":false},{"id":"1ZVUGcyYOysKnKp0WTbo_5vAFO2rX6328","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2022 - 2023 Thanh Hoa.pdf","year":"2022 - 2023","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"314 KB","sizeBytes":321799,"hasHdc":false},{"id":"1LI4mW6f3QCYhJQnVAAtVaTs5NTyfoucb","title":"Đề thi HSG Thiệu Hóa (bản nộp 1)","filename":"2021 - 2022 - Thieu Hoa nop 1.pdf","year":"2021 - 2022","province":"Thanh Hóa","category":"Huyện / Thi thử","size":"258 KB","sizeBytes":263997,"hasHdc":false},{"id":"1LNpNcd32fNxgms5-pMTQiWmSGdjhVMlW","title":"Đề thi HSG Thiệu Hóa (bản nộp)","filename":"2021 - 2022 - Thieu Hoa nop.pdf","year":"2021 - 2022","province":"Thanh Hóa","category":"Huyện / Thi thử","size":"222 KB","sizeBytes":226949,"hasHdc":false},{"id":"1fWshJ-a_O7lR9nIdybnb31rZREOokjSW","title":"Đề thi HSG Huyện Thiệu Hóa","filename":"2021 - 2022 - Thieu Hoa.pdf","year":"2021 - 2022","province":"Thanh Hóa","category":"Huyện / Thi thử","size":"197 KB","sizeBytes":201501,"hasHdc":false},{"id":"1OQ3WBol8Ov9FahRCeBZH396bLcgyRfai","title":"Đề thi thử HSG Tỉnh Thanh Hóa","filename":"2021 - 2022 Thanh Hoa thi thu.pdf","year":"2021 - 2022","province":"Thanh Hóa","category":"Huyện / Thi thử","size":"137 KB","sizeBytes":140089,"hasHdc":false},{"id":"1gULmSpUUkos8iFZyv4GYUmvofrKbypT5","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2021 - 2022 Thanh Hoa.pdf","year":"2021 - 2022","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"197 KB","sizeBytes":201507,"hasHdc":false},{"id":"1ldCrYIbAsUDwgLOfd1_S3RwmCtqAzipv","title":"Đề giao lưu HSG (Mock)","filename":"2021 - 2022 - giao luu Mock.pdf","year":"2021 - 2022","province":"Toàn quốc","category":"Huyện / Thi thử","size":"333 KB","sizeBytes":341016,"hasHdc":false},{"id":"1e9-5A5wyCYROx95VAdXmPV0mDaZn34Uf","title":"Đề thi vào 10 Chuyên Sinh Hà Nội","filename":"2021 - 2022 - vao 10 Chuyen Sinh Ha noi.pdf","year":"2021 - 2022","province":"Hà Nội","category":"Vào 10 Chuyên","size":"634 KB","sizeBytes":649379,"hasHdc":false},{"id":"1hWzyOYyDQ6HPk4LQbGQ2hGhXgrlQFhPX","title":"Đề thi vào 10 Chuyên KHTN Hà Nội","filename":"2021 - 2022 - vao 10 DHKHTN.pdf","year":"2021 - 2022","province":"Hà Nội","category":"Vào 10 Chuyên","size":"721 KB","sizeBytes":738710,"hasHdc":false},{"id":"1WkckwksoyZhJOBFAMZV0izPEZ30s8dra","title":"Đề thi vào 10 Chuyên ĐHSP Hà Nội","filename":"2021 - 2022 - vao 10 DHSP.pdf","year":"2021 - 2022","province":"Hà Nội","category":"Vào 10 Chuyên","size":"1,19 MB","sizeBytes":1245577,"hasHdc":false},{"id":"1L01cKJcf0lcZjPSmklH_KSm_fv4Wf4qK","title":"Đề thi HSG Tỉnh Quảng Nam","filename":"2021 - 2022 Quảng Nam.pdf","year":"2021 - 2022","province":"Quảng Nam","category":"HSG Cấp Tỉnh","size":"440 KB","sizeBytes":450338,"hasHdc":false},{"id":"1ozhBGqpAUr6HsKYVJTim9fagvIiWh0IR","title":"Đề thi HSG Huyện Thiệu Hóa","filename":"2020 - 2021 Thiệu Hóa đề.pdf","year":"2020 - 2021","province":"Thanh Hóa","category":"Huyện / Thi thử","size":"133 KB","sizeBytes":136327,"hasHdc":false},{"id":"1-CQ9Z4btRgCo-sjdECjEvAQprMQ3pnNH","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2020 - 2021 vào 10 Lam Sơn.pdf","year":"2020 - 2021","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"170 KB","sizeBytes":174212,"hasHdc":false},{"id":"1B5yW6yLkliZ82uEKnphrxm1g1nWL5OeI","title":"Đề thi vào 10 Chuyên Hùng Vương","filename":"2020 - 2021 - vao 10 Hung Vuong.pdf","year":"2020 - 2021","province":"Phú Thọ","category":"Vào 10 Chuyên","size":"311 KB","sizeBytes":318447,"hasHdc":false},{"id":"1IlhCG6DEPlMhGZjeGI3x-ipv_pZF5fZb","title":"Đề thi HSG Tỉnh Vĩnh Phúc","filename":"2020 - 2021 Vinh Phuc.pdf","year":"2020 - 2021","province":"Vĩnh Phúc","category":"HSG Cấp Tỉnh","size":"258 KB","sizeBytes":263855,"hasHdc":false},{"id":"1HffHF0Vbc-bFdfYDQMYq3BmoMBsx2yNs","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2019 - 2020 vào 10 Lam Sơn.pdf","year":"2019 - 2020","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"205 KB","sizeBytes":209495,"hasHdc":false},{"id":"1pzkk4e-1k0HGSnXkjaGFYRM-o3gPmX4l","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2018 - 2019 - Thanh Hóa.pdf","year":"2018 - 2019","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"526 KB","sizeBytes":539073,"hasHdc":false},{"id":"1xMmJUqOAXCmy9PR3oQ0Gtc-AJUaRj4Yj","title":"Đề thi HSG Tỉnh Đồng Tháp","filename":"2018 - 2019 - Dong Thap.pdf","year":"2018 - 2019","province":"Đồng Tháp","category":"HSG Cấp Tỉnh","size":"30,01 MB","sizeBytes":31467390,"hasHdc":false},{"id":"1DcMs7l9abskyupFS14dlBVymj4iIZ-XQ","title":"Đề thi HSG Tỉnh Hà Tĩnh","filename":"2018 - 2019 - ha Tinh.pdf","year":"2018 - 2019","province":"Hà Tĩnh","category":"HSG Cấp Tỉnh","size":"414 KB","sizeBytes":423753,"hasHdc":false},{"id":"1muUpo2FTmHD9WJKs_5-C2cZjSz78mcna","title":"Đề thi vào 10 Chuyên BR-VT","filename":"2018 - 2019 - vao 10 BRVT.pdf","year":"2018 - 2019","province":"BR-VT","category":"Vào 10 Chuyên","size":"150 KB","sizeBytes":153193,"hasHdc":false},{"id":"1lcn1En6pQgh3ixJjNryPCJB1QpgABgLK","title":"Đề chọn HSG Thiệu Hóa (dự tỉnh)","filename":"2017 - 2018 chọn HSG thiệu hóa DỰ TỈNH.pdf","year":"2017 - 2018","province":"Thanh Hóa","category":"Huyện / Thi thử","size":"112 KB","sizeBytes":115008,"hasHdc":false},{"id":"13GWrpAxD2RgxqW5-NPux9X2x_lLwteXt","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2017 - 2018 thanh hóa.pdf","year":"2017 - 2018","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"296 KB","sizeBytes":302926,"hasHdc":false},{"id":"16mtI5PEJuAJ6aL8fbFs9dt7QzAEZjqS7","title":"Đề thi GVG Thiệu Hóa (2017)","filename":"2017 - 2018 ĐỀ THI GIÁO VIÊN GIỎI THIỆU HÓA NĂM HỌC 2017.pdf","year":"2017 - 2018","province":"Thanh Hóa","category":"GVG","size":"127 KB","sizeBytes":129854,"hasHdc":false},{"id":"1_BpxOy6xnyX27PJFxyqSfvEvgCue5fmY","title":"Đề thi vào 10 Chuyên KHTN Hà Nội","filename":"2017 - 2018 - Vao 10 chuyen KHTN.pdf","year":"2017 - 2018","province":"Hà Nội","category":"Vào 10 Chuyên","size":"612 KB","sizeBytes":627084,"hasHdc":false},{"id":"1EbCXMuY4H770QabMjdcbuV_r4VvxR96Y","title":"Đề thi vào 10 Chuyên Thái Nguyên (HDC)","filename":"2017 - 2018 - Vao 10 Thai Nguyen HDC.pdf","year":"2017 - 2018","province":"Thái Nguyên","category":"Vào 10 Chuyên","size":"2,32 MB","sizeBytes":2429678,"hasHdc":true},{"id":"1wpwbMPXM0hWKBZwq0gqA3HiYOxtmRjJk","title":"Đề thi vào 10 Chuyên Thái Nguyên","filename":"2017 - 2018 - Vao 10 Thai Nguyen.pdf","year":"2017 - 2018","province":"Thái Nguyên","category":"Vào 10 Chuyên","size":"1,34 MB","sizeBytes":1409482,"hasHdc":false},{"id":"1b6n820UIr_cZo_sbqBRnNc4Gqiigyu9_","title":"Đề thi vào 10 Chuyên ĐHSP Hà Nội","filename":"2017 - 2018 - VÀO 10 ĐHSP HÀ NỘI.pdf","year":"2017 - 2018","province":"Hà Nội","category":"Vào 10 Chuyên","size":"449 KB","sizeBytes":459364,"hasHdc":false},{"id":"1py2_rF0J7q3mupKOI9ktG9V7SfldVzK9","title":"Đề thi HSG Tỉnh Đồng Tháp","filename":"2017 - 2018 Dong Thap.pdf","year":"2017 - 2018","province":"Đồng Tháp","category":"HSG Cấp Tỉnh","size":"1,17 MB","sizeBytes":1222854,"hasHdc":false},{"id":"13jX91Hs_TNATTsSMkU2kNhpKm6y7BGcR","title":"Đề thi HSG Tỉnh TP.HCM","filename":"2017 - 2018 TPHCM.pdf","year":"2017 - 2018","province":"TP.HCM","category":"HSG Cấp Tỉnh","size":"450 KB","sizeBytes":460971,"hasHdc":false},{"id":"1Hnwsaw_TQhaLAsqZvYJ9VlwwxQ7nHlGk","title":"Đề thi vào 10 Chuyên Đồng Tháp","filename":"2017 - 2018 vao 10 Dong Thap.pdf","year":"2017 - 2018","province":"Đồng Tháp","category":"Vào 10 Chuyên","size":"862 KB","sizeBytes":883178,"hasHdc":false},{"id":"1Hbrngy1xHO1dfUPNnfY2gLEpV_32ADeO","title":"Đề thi vào 10 Chuyên Hà Tĩnh","filename":"2017 - 2018 VÀO 10 CHUYÊN HÀ TĨNH.pdf","year":"2017 - 2018","province":"Hà Tĩnh","category":"Vào 10 Chuyên","size":"210 KB","sizeBytes":215104,"hasHdc":false},{"id":"1Nczws9KpA6g6gNPIUPZr0VnCh2X4mOWr","title":"Đề thi vào 10 Chuyên Thái Nguyên (HDC)","filename":"2017 - 2018 vào 10 chuyên thái nguyên hdc.pdf","year":"2017 - 2018","province":"Thái Nguyên","category":"Vào 10 Chuyên","size":"2,32 MB","sizeBytes":2429678,"hasHdc":true},{"id":"1ayI6wgEjDiQvocgb02AibOkVaHj9Q_u1","title":"Đề thi vào 10 Chuyên Thái Nguyên","filename":"2017 - 2018 vào 10 chuyên thái nguyên.pdf","year":"2017 - 2018","province":"Thái Nguyên","category":"Vào 10 Chuyên","size":"154 KB","sizeBytes":157769,"hasHdc":false},{"id":"1h6dNKIVP4p1a-kHwLIHdM4VsyFg4eYVe","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2016 - 2017 vào 10 Lam Sơn.pdf","year":"2016 - 2017","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"159 KB","sizeBytes":163154,"hasHdc":false},{"id":"1EfSjy9jXwF8BULki6AQAlQl0dKJFs3od","title":"Đề thi HSG Tỉnh Hải Dương","filename":"2016 - 2017 - Hai Duong.pdf","year":"2016 - 2017","province":"Hải Dương","category":"HSG Cấp Tỉnh","size":"381 KB","sizeBytes":390233,"hasHdc":false},{"id":"19P2EgwyAsF7FpfIJASorUiS1ooZMjYBf","title":"Đề thi HSG Tỉnh Bình Định","filename":"2016 - 2017 bình định.pdf","year":"2016 - 2017","province":"Bình Định","category":"HSG Cấp Tỉnh","size":"2,45 MB","sizeBytes":2571941,"hasHdc":false},{"id":"1ynXsy_qR5bC7vFyAQsuiWUn-fxLI3pY0","title":"Đề thi HSG Tỉnh Hà Nam","filename":"2016 - 2017 Hà Nam.pdf","year":"2016 - 2017","province":"Hà Nam","category":"HSG Cấp Tỉnh","size":"204 KB","sizeBytes":208553,"hasHdc":false},{"id":"1f_PEl7ZZ6_VQGseGj1N0_yE8UM1Px0r9","title":"Đề thi HSG Tỉnh Nam Định","filename":"2016 - 2017 Nam định.pdf","year":"2016 - 2017","province":"Nam Định","category":"HSG Cấp Tỉnh","size":"212 KB","sizeBytes":217306,"hasHdc":false},{"id":"1Kc6XrprGrM9iuVFbmAOENHdprCaAAdKV","title":"Đề thi HSG Tỉnh Quảng Bình","filename":"2016 - 2017 Quảng bình.pdf","year":"2016 - 2017","province":"Quảng Bình","category":"HSG Cấp Tỉnh","size":"213 KB","sizeBytes":218078,"hasHdc":false},{"id":"1BQ-OWp-cPszISf5n6UFN-N0s3XlGcr5_","title":"Đề thi HSG Tỉnh Vĩnh Phúc","filename":"2016 - 2017 tỉnh Vĩnh Phúc.pdf","year":"2016 - 2017","province":"Vĩnh Phúc","category":"HSG Cấp Tỉnh","size":"248 KB","sizeBytes":254085,"hasHdc":false},{"id":"1zi_0MQXSjyo_qj38eyKbsHbi1aHv7BHm","title":"Đề thi vào 10 Chuyên Thái Nguyên (HDC)","filename":"2016 - 2017 vào 10 chuyên Thái nguyên hdc.pdf","year":"2016 - 2017","province":"Thái Nguyên","category":"Vào 10 Chuyên","size":"3,03 MB","sizeBytes":3175125,"hasHdc":true},{"id":"1n2D9ShsQsIO_qTcFA5qR0jUmUo1t7t0O","title":"Đề thi vào 10 Chuyên Thái Nguyên","filename":"2016 - 2017 vào 10 chuyên Thái nguyên.pdf","year":"2016 - 2017","province":"Thái Nguyên","category":"Vào 10 Chuyên","size":"1,60 MB","sizeBytes":1678884,"hasHdc":false},{"id":"1n0L2mcJ4OxI-XPDiQOptUp-qo9GDRpJn","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2015 - 2016 vào 10 Lam Sơn.pdf","year":"2015 - 2016","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"148 KB","sizeBytes":151459,"hasHdc":false},{"id":"1-a_xwRoSL2L38CTivgEoV0vINEBooPXt","title":"Đề thi vào 10 Chuyên KHTN Hà Nội","filename":"2015 - 2016 - chuyen KHTN.pdf","year":"2015 - 2016","province":"Hà Nội","category":"Vào 10 Chuyên","size":"194 KB","sizeBytes":198325,"hasHdc":false},{"id":"1R8FLpXEufDAuQpL5Q79eTFWiAoCUI3B4","title":"Đề thi HSG Tỉnh Đồng Tháp","filename":"2015 - 2016 - Dong Thap.pdf","year":"2015 - 2016","province":"Đồng Tháp","category":"HSG Cấp Tỉnh","size":"325 KB","sizeBytes":332654,"hasHdc":false},{"id":"1ZMGUXxijyWhnMvK_XNM50c6goRq24KYI","title":"Đề thi HSG Tỉnh Quảng Bình","filename":"2015 - 2016 QUẢNG BÌNH.pdf","year":"2015 - 2016","province":"Quảng Bình","category":"HSG Cấp Tỉnh","size":"706 KB","sizeBytes":723355,"hasHdc":false},{"id":"1qdc_pJOHQx_OOeqyZgBuuNgmMUZ8-NWQ","title":"Đề thi HSG Tỉnh Thái Nguyên","filename":"2015 - 2016 thái nguyen.PDF","year":"2015 - 2016","province":"Thái Nguyên","category":"HSG Cấp Tỉnh","size":"1,35 MB","sizeBytes":1417475,"hasHdc":false},{"id":"1X7lN1T8MQUPK9srfE9_62yg94ezen8Ds","title":"Đề thi vào 10 Chuyên Thái Nguyên (HDC)","filename":"2015 - 2016 vào 10 chuyên Thái nguyên hdc.pdf","year":"2015 - 2016","province":"Thái Nguyên","category":"Vào 10 Chuyên","size":"2,34 MB","sizeBytes":2448797,"hasHdc":true},{"id":"14wTbiqeH5hB7tyA7Tn2o2phUqeCIXN4m","title":"Đề thi vào 10 Chuyên Thái Nguyên","filename":"2015 - 2016 vào 10 chuyên Thái nguyên.pdf","year":"2015 - 2016","province":"Thái Nguyên","category":"Vào 10 Chuyên","size":"1,43 MB","sizeBytes":1498118,"hasHdc":false},{"id":"1lrAfAOl_w4_D0SoPuTbIJKngXBqjHF7-","title":"Đề thi vào 10 Chuyên ĐHSP Vinh","filename":"2015 - 2016 vào 10 chuyên ĐHSP Vinh.pdf","year":"2015 - 2016","province":"Nghệ An","category":"Vào 10 Chuyên","size":"257 KB","sizeBytes":263103,"hasHdc":false},{"id":"1xRFnnMe3f7e0f_9eSc0FJQq0t1H_ca4C","title":"Đề thi HSG Tỉnh Thanh Hóa (dự bị)","filename":"2014 - 2015  tỉnh Thanh Hóa - dự bị.pdf","year":"2014 - 2015","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"312 KB","sizeBytes":318987,"hasHdc":false},{"id":"1KLFmZMRbdipyyxjGd18wXn3Qf1jKjvDW","title":"Đề dự tuyển HSG Tỉnh Thanh Hóa","filename":"2014 - 2015 -  DU TUYEN TINH THANH PHO THANH HOA.pdf","year":"2014 - 2015","province":"Thanh Hóa","category":"Huyện / Thi thử","size":"186 KB","sizeBytes":190483,"hasHdc":false},{"id":"1a2ma1DzWDZXBRjR2Ov6mfW5FK9dCmr1a","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2014 - 2015 tỉnh thanh hóa.pdf","year":"2014 - 2015","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"227 KB","sizeBytes":232927,"hasHdc":false},{"id":"1x0VNi2TA8p_1ZAHhCPGZnoylyTzgrqvO","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2014 - 2015 vào 10 Lam Sơn.pdf","year":"2014 - 2015","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"147 KB","sizeBytes":150457,"hasHdc":false},{"id":"1kAFwyonSUWj-9cQGBSF-P_9d7AqV5JL0","title":"Đề thi HSG Tỉnh Hà Nam","filename":"2014 - 2015 - Ha Nam.pdf","year":"2014 - 2015","province":"Hà Nam","category":"HSG Cấp Tỉnh","size":"256 KB","sizeBytes":262233,"hasHdc":false},{"id":"1xuTu8Dq_wrYWvek0LwijruzD6k8VS79O","title":"Đề thi vào 10 Chuyên Phan Bội Châu","filename":"2014 - 2015 chuyen Phan Boi Chau.pdf","year":"2014 - 2015","province":"Nghệ An","category":"Vào 10 Chuyên","size":"217 KB","sizeBytes":222224,"hasHdc":false},{"id":"194h9ikIEyjnkCwuowdxSXPfGIDbm4O8n","title":"Đề thi HSG Tỉnh Đồng Tháp","filename":"2014 - 2015 Dong Thap.pdf","year":"2014 - 2015","province":"Đồng Tháp","category":"HSG Cấp Tỉnh","size":"310 KB","sizeBytes":317783,"hasHdc":false},{"id":"1k-CMTQGEzcWKHV-nPYr1PSNJ5yOGPkHn","title":"Đề thi HSG Tỉnh Long An","filename":"2014 - 2015 Long An.pdf","year":"2014 - 2015","province":"Long An","category":"HSG Cấp Tỉnh","size":"289 KB","sizeBytes":295582,"hasHdc":false},{"id":"1iYF8W8tdxAjb3Ilmm_xu9E0uAkFq8Iuq","title":"Đề thi HSG Tỉnh Quảng Bình","filename":"2014 - 2015 quảng bình.pdf","year":"2014 - 2015","province":"Quảng Bình","category":"HSG Cấp Tỉnh","size":"183 KB","sizeBytes":187218,"hasHdc":false},{"id":"1-3mJV-h6uav2jKPx3WCrWXnunfakw9-k","title":"Đề thi HSG Tỉnh Vĩnh Phúc","filename":"2014 - 2015 Vinh Phuc.pdf","year":"2014 - 2015","province":"Vĩnh Phúc","category":"HSG Cấp Tỉnh","size":"226 KB","sizeBytes":231549,"hasHdc":false},{"id":"109CCCxv1v34WGRpjdGL-jkCNId5a9cNr","title":"Đề thi vào 10 Chuyên ĐHSP Vinh","filename":"2014 - 2015 vào 10 chuyên ĐHSP Vinh.pdf","year":"2014 - 2015","province":"Nghệ An","category":"Vào 10 Chuyên","size":"242 KB","sizeBytes":248049,"hasHdc":false},{"id":"1sGjIvlnEEAjAt4fIfzdDr5F-UPZcHuXu","title":"Đề thi HSG Tỉnh Nghệ An (đề 2)","filename":"2014 -2015 Nghệ An (2).pdf","year":"2014 - 2015","province":"Nghệ An","category":"HSG Cấp Tỉnh","size":"225 KB","sizeBytes":230828,"hasHdc":false},{"id":"1RTnug8q4unrSM0AL821eBMxqzXvp7Mo4","title":"Đề thi HSG Tỉnh Nghệ An","filename":"2014 -2015 nghệ an.pdf","year":"2014 - 2015","province":"Nghệ An","category":"HSG Cấp Tỉnh","size":"353 KB","sizeBytes":361612,"hasHdc":false},{"id":"1c2ProCRjlAg8JzRjALmAqzYgY2A70urK","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2013 - 2014 chuyên lam sơn.pdf","year":"2013 - 2014","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"264 KB","sizeBytes":269873,"hasHdc":false},{"id":"13YuVif7-Z3WCIs0kM0234f6Mg7E6YH8Y","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2013 - 2014 tỉnh thanh hóa.pdf","year":"2013 - 2014","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"258 KB","sizeBytes":264463,"hasHdc":false},{"id":"1rqudJdrBftsYCmavQc7qEFdbPsPSGNIV","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2013 - 2014 vào 10 Lam Sơn.pdf","year":"2013 - 2014","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"177 KB","sizeBytes":181130,"hasHdc":false},{"id":"1p8Kw6OlqtM0lJ5YuDoJbEqI3VkwDimZ0","title":"Đề thi HSG Tỉnh Quảng Bình","filename":"2013 - 2014 - Quang Binh.pdf","year":"2013 - 2014","province":"Quảng Bình","category":"HSG Cấp Tỉnh","size":"222 KB","sizeBytes":226983,"hasHdc":false},{"id":"1ySf58mc2UHW9Myo669wZsbZ4Rc0AA36V","title":"Đề thi HSG Tỉnh Vĩnh Phúc","filename":"2013 - 2014 - Vinh Phuc.pdf","year":"2013 - 2014","province":"Vĩnh Phúc","category":"HSG Cấp Tỉnh","size":"141 KB","sizeBytes":143938,"hasHdc":false},{"id":"1yBjmeg5ERCn-isa7hh-xjYFbUe3jGyAn","title":"Đề thi HSG Tỉnh Đồng Tháp","filename":"2013 - 2014 Dong Thap.pdf","year":"2013 - 2014","province":"Đồng Tháp","category":"HSG Cấp Tỉnh","size":"392 KB","sizeBytes":401851,"hasHdc":false},{"id":"1AABWtjpSW5etCfW5wSEG8ORlQTyC0_gn","title":"Đề thi HSG Tỉnh Nam Định","filename":"2013 - 2014 Nam Dinh.pdf","year":"2013 - 2014","province":"Nam Định","category":"HSG Cấp Tỉnh","size":"280 KB","sizeBytes":286614,"hasHdc":false},{"id":"1e4UDrY4Qd-Ydv0fLQ0Eb-u9D_1FDduOQ","title":"Đề thi HSG Tỉnh Quảng Nam","filename":"2013 - 2014 Quảng Nam.pdf","year":"2013 - 2014","province":"Quảng Nam","category":"HSG Cấp Tỉnh","size":"190 KB","sizeBytes":194909,"hasHdc":false},{"id":"1ijmteErE1Fg1u-aJmu7wl7G3jpkxOcCV","title":"Đề thi vào 10 Chuyên Lương Văn Tụy","filename":"2013 - 2014 vào 10 Chuyên Lương Va.pdf","year":"2013 - 2014","province":"Toàn quốc","category":"Vào 10 Chuyên","size":"131 KB","sizeBytes":133902,"hasHdc":false},{"id":"1RTEWDJ4f_pGDFn3auW_-2c7wFZTemNQI","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2012 - 2013 tỉnh thanh hóa.pdf","year":"2012 - 2013","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"226 KB","sizeBytes":231110,"hasHdc":false},{"id":"1EsEucBsk1u_NyErbk1r4ta6htjB-N6z0","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2012 - 2013 vào 10 Lam Sơn.pdf","year":"2012 - 2013","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"236 KB","sizeBytes":241451,"hasHdc":false},{"id":"1qclVk-iud-qPRb8yF3eYfLurh-EYmIX6","title":"Đề thi HSG Tỉnh Ninh Thuận","filename":"2012 - 2013 Ninh Thuận.pdf","year":"2012 - 2013","province":"Ninh Thuận","category":"HSG Cấp Tỉnh","size":"169 KB","sizeBytes":173534,"hasHdc":false},{"id":"1ZPXBe6FcqYPKmDJi_nDacoQQktF0SPEo","title":"Đề thi HSG Tỉnh Quảng Bình","filename":"2012 - 2013 Quảng Bình.pdf","year":"2012 - 2013","province":"Quảng Bình","category":"HSG Cấp Tỉnh","size":"276 KB","sizeBytes":282442,"hasHdc":false},{"id":"1hcWZXsmoTPsSU1KqFX7kjMVwp3pUwMZt","title":"Đề thi HSG Tỉnh Nghệ An","filename":"2012 - 2013 tỉnh nghệ an.pdf","year":"2012 - 2013","province":"Nghệ An","category":"HSG Cấp Tỉnh","size":"250 KB","sizeBytes":255888,"hasHdc":false},{"id":"1nY0r-lyyiqWxU3pEux1byBOmofexhAms","title":"Đề thi vào 10 Chuyên Nguyễn Trãi","filename":"2012 - 2013 vào 10 Nguyễn Trãi.pdf","year":"2012 - 2013","province":"Hải Dương","category":"Vào 10 Chuyên","size":"215 KB","sizeBytes":219892,"hasHdc":false},{"id":"1GEmW1b3cSvzSNwT6XszPG39qauv_Ac4m","title":"Đề thi vào 10 Chuyên Hải Dương","filename":"2012 - 2013 vào lớp 10 Hải Dương.pdf","year":"2012 - 2013","province":"Hải Dương","category":"Vào 10 Chuyên","size":"215 KB","sizeBytes":219953,"hasHdc":false},{"id":"1tmR9BzwPkCS5zm_53C5lGUgHZC8BVf8p","title":"Đề thi vào 10 môn Sinh học","filename":"2012 - 2013 vào lớp 10 mon sinh.pdf","year":"2012 - 2013","province":"Toàn quốc","category":"Vào 10 Chuyên","size":"343 KB","sizeBytes":351023,"hasHdc":false},{"id":"1AIoVoQEDG-30dX-XoZ6_TXqdnva0f_UC","title":"Đề thi HSG Tỉnh Thanh Hóa (Lớp 12)","filename":"2011 - 2012 tỉnh thanh hóa lớp 12.pdf","year":"2011 - 2012","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"428 KB","sizeBytes":437767,"hasHdc":false},{"id":"1fPIIURs8VxCCy2hN2hnDYAZc2sQJ9b9A","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2011 - 2012 tỉnh thanh hóa.pdf","year":"2011 - 2012","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"469 KB","sizeBytes":480616,"hasHdc":false},{"id":"1ONeSPXiZiXza4nuuwTpo9JTkvrFZTmL5","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2011 - 2012 vào 10 Lam Sơn.pdf","year":"2011 - 2012","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"167 KB","sizeBytes":171020,"hasHdc":false},{"id":"18QQEllaNIyfgrClAjAB8OIvkfcH5kg1l","title":"Đề thi GVG Cấp Tỉnh Thanh Hóa (Sinh học)","filename":"2011-2012 GVG CAP TINH Thanh Hóa MON SINH HOC.pdf","year":"2011 - 2012","province":"Thanh Hóa","category":"GVG","size":"105 KB","sizeBytes":107886,"hasHdc":false},{"id":"1JhBQJhF_oDGidKJLq9Mmq5PYk4bR9gbN","title":"Đề thi vào 10 Chuyên Quảng Nam","filename":"2011 - 2012 vao 10 chuyên quảng nam.pdf","year":"2011 - 2012","province":"Quảng Nam","category":"Vào 10 Chuyên","size":"75 KB","sizeBytes":76921,"hasHdc":false},{"id":"1nnhp6A-PJeEI5Cs63-7iiQVFb3896bFs","title":"Đề thi HSG Tỉnh Thanh Hóa","filename":"2010 - 2011 tỉnh thanh hóa.pdf","year":"2010 - 2011","province":"Thanh Hóa","category":"HSG Cấp Tỉnh","size":"459 KB","sizeBytes":469885,"hasHdc":false},{"id":"1yygXqhcHPUgiXtlsKEE7-bAd6jaFdDg4","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2010 - 2011 vào 10 Lam Sơn.pdf","year":"2010 - 2011","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"152 KB","sizeBytes":155371,"hasHdc":false},{"id":"1-S2DYV-AUFBvs61PTT4f4bPyupyC0Zp0","title":"Đề thi HSG Tỉnh Đắk Nông","filename":"2010 - 2011 - Dak Nong.pdf","year":"2010 - 2011","province":"Đắk Nông","category":"HSG Cấp Tỉnh","size":"137 KB","sizeBytes":140273,"hasHdc":false},{"id":"1UNVJsKA-W_say8SJKxXC_PnsEMuLJk6r","title":"Đề thi HSG Tỉnh Huế","filename":"2010 - 2011 - Hue.pdf","year":"2010 - 2011","province":"Huế","category":"HSG Cấp Tỉnh","size":"134 KB","sizeBytes":136804,"hasHdc":false},{"id":"1d_Yg2cFVUq38TG8KFe_1MDcmFPFRrJ3k","title":"Đề thi HSG Tỉnh Nghệ An","filename":"2010 - 2011 - Nghệ an.pdf","year":"2010 - 2011","province":"Nghệ An","category":"HSG Cấp Tỉnh","size":"205 KB","sizeBytes":209854,"hasHdc":false},{"id":"1gBZWhew1e1-zFL4sIMEMvuLjrNOWB2-i","title":"Đề thi HSG Tỉnh Long An","filename":"2010 - 2011 tỉnh Long An.pdf","year":"2010 - 2011","province":"Long An","category":"HSG Cấp Tỉnh","size":"161 KB","sizeBytes":164405,"hasHdc":false},{"id":"15nAeQTYybBMSa30ZVuIEE7F3PPjSD5Xl","title":"Đề thi vào 10 Chuyên Thái Bình","filename":"2010 - 2011 vào chuyên Thái Bình.pdf","year":"2010 - 2011","province":"Thái Bình","category":"Vào 10 Chuyên","size":"240 KB","sizeBytes":245361,"hasHdc":false},{"id":"1UL7DBkSPMYhsGFvgs2r9bdUVpSb1Iu7R","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2009 - 2010 vào 10 Lam Sơn.pdf","year":"2009 - 2010","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"235 KB","sizeBytes":240562,"hasHdc":false},{"id":"1-bP8sjaBMc0jGe_3WKKVIIND9aG-0LUK","title":"Đề thi HSG Tỉnh Thái Bình","filename":"2009 - 2010 chọn hsg thái bình.pdf","year":"2009 - 2010","province":"Thái Bình","category":"HSG Cấp Tỉnh","size":"296 KB","sizeBytes":302629,"hasHdc":false},{"id":"1tYja6s8Yz_BrV-D776K3EimzjqV8mCG5","title":"Đề thi vào 10 Chuyên Lam Sơn","filename":"2008 - 2009 vào 10 chuyên lam sơn.pdf","year":"2008 - 2009","province":"Thanh Hóa","category":"Vào 10 Chuyên","size":"133 KB","sizeBytes":136052,"hasHdc":false},{"id":"1XaxUTF3gxy4hpaRVf7jKyfD4fMd065bE","title":"Tổng hợp 10 đề thi vào 10","filename":"10 đề thi vào 10.PDF","year":"Khác","province":"Toàn quốc","category":"Vào 10 Chuyên","size":"504 KB","sizeBytes":515587,"hasHdc":false}];
+    const STORAGE_DONE = 'dtv_hsg_drive_done_v1';
+    const STORAGE_FAV = 'dtv_hsg_drive_fav_v1';
+
+    let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]'));
+    let favSet = new Set(JSON.parse(localStorage.getItem(STORAGE_FAV) || '[]'));
+    let activeExam = null;
+
+    function norm(str) {
+      return (str || '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
+    function drivePreviewUrl(id) {
+      return 'https://drive.google.com/file/d/' + id + '/preview';
+    }
+    function driveViewUrl(id) {
+      return 'https://drive.google.com/file/d/' + id + '/view?usp=drivesdk';
+    }
+    function driveDownloadUrl(id) {
+      return 'https://drive.google.com/uc?export=download&id=' + id;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
+      localStorage.setItem(STORAGE_FAV, JSON.stringify([...favSet]));
+      document.getElementById('doneStat').textContent = 'Đã làm: ' + doneSet.size + ' / ' + EXAMS.length;
+      document.getElementById('favStat').textContent = 'Đã lưu: ' + favSet.size;
+    }
+
+    function catClass(cat) {
+      if (cat === 'Vào 10 Chuyên') return 'vao10';
+      if (cat === 'GVG') return 'gvg';
+      if (cat === 'Huyện / Thi thử') return 'huyen';
+      return '';
+    }
+
+    function populateFilters() {
+      const provs = [...new Set(EXAMS.map(e => e.province))].sort((a, b) => a.localeCompare(b, 'vi'));
+      const years = [...new Set(EXAMS.map(e => e.year))].sort((a, b) => b.localeCompare(a));
+      const cats = ['HSG Cấp Tỉnh', 'Vào 10 Chuyên', 'Huyện / Thi thử', 'GVG'].filter(c => EXAMS.some(e => e.category === c));
+
+      const pSel = document.getElementById('provinceFilter');
+      provs.forEach(p => pSel.add(new Option(p, p)));
+      const ySel = document.getElementById('yearFilter');
+      years.forEach(y => ySel.add(new Option(y, y)));
+      const cSel = document.getElementById('catFilter');
+      cats.forEach(c => cSel.add(new Option(c, c)));
+
+      const qp = document.getElementById('quickPills');
+      const pills = [
+        { label: 'Tất cả (' + EXAMS.length + ')', type: 'all', val: '' },
+        { label: 'HSG Cấp Tỉnh', type: 'cat', val: 'HSG Cấp Tỉnh' },
+        { label: 'Vào 10 Chuyên', type: 'cat', val: 'Vào 10 Chuyên' },
+        { label: 'Thanh Hóa', type: 'prov', val: 'Thanh Hóa' },
+        { label: 'Thái Nguyên', type: 'prov', val: 'Thái Nguyên' },
+        { label: 'Đồng Tháp', type: 'prov', val: 'Đồng Tháp' },
+        { label: 'Nghệ An', type: 'prov', val: 'Nghệ An' }
+      ];
+      pills.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (idx === 0 ? ' active' : '');
+        btn.textContent = p.label;
+        btn.dataset.type = p.type;
+        btn.dataset.val = p.val;
+        btn.onclick = () => {
+          document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          if (p.type === 'all') {
+            pSel.value = ''; cSel.value = '';
+          } else if (p.type === 'cat') {
+            pSel.value = ''; cSel.value = p.val;
+          } else if (p.type === 'prov') {
+            cSel.value = ''; pSel.value = p.val;
+          }
+          render();
+        };
+        qp.appendChild(btn);
+      });
+    }
+
+    function getFiltered() {
+      const q = norm(document.getElementById('searchInput').value.trim());
+      const prov = document.getElementById('provinceFilter').value;
+      const year = document.getElementById('yearFilter').value;
+      const cat = document.getElementById('catFilter').value;
+      const prog = document.getElementById('progressFilter').value;
+      const sort = document.getElementById('sortFilter').value;
+
+      let list = EXAMS.filter(e => {
+        if (prov && e.province !== prov) return false;
+        if (year && e.year !== year) return false;
+        if (cat && e.category !== cat) return false;
+        if (prog === 'done' && !doneSet.has(e.id)) return false;
+        if (prog === 'todo' && doneSet.has(e.id)) return false;
+        if (prog === 'fav' && !favSet.has(e.id)) return false;
+        if (q) {
+          const hay = norm(e.title + ' ' + e.filename + ' ' + e.province + ' ' + e.year + ' ' + e.category);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sort === 'oldest') {
+          return a.year.localeCompare(b.year) || a.filename.localeCompare(b.filename);
+        }
+        if (sort === 'province') {
+          return a.province.localeCompare(b.province, 'vi') || b.year.localeCompare(a.year);
+        }
+        if (sort === 'size') {
+          return b.sizeBytes - a.sizeBytes;
+        }
+        const ya = parseInt((a.year.match(/20\d{2}/) || [0])[0], 10);
+        const yb = parseInt((b.year.match(/20\d{2}/) || [0])[0], 10);
+        if (yb !== ya) return yb - ya;
+        const pa = a.province === 'Thanh Hóa' ? 0 : 1;
+        const pb = b.province === 'Thanh Hóa' ? 0 : 1;
+        return pa - pb || a.filename.localeCompare(b.filename);
+      });
+      return list;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function render() {
+      const list = getFiltered();
+      document.getElementById('resultCount').textContent = 'Đang hiển thị ' + list.length + ' / ' + EXAMS.length + ' đề thi';
+      const grid = document.getElementById('examGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty"><strong>Không tìm thấy đề thi phù hợp.</strong><br>Thử xóa bớt bộ lọc hoặc gõ từ khóa khác.</div>';
+        return;
+      }
+      grid.innerHTML = list.map(e => {
+        const isDone = doneSet.has(e.id);
+        const isFav = favSet.has(e.id);
+        return `
+          <article class="card ${isDone ? 'is-done' : ''}">
+            <div>
+              <div class="card-top">
+                <div class="badges">
+                  <span class="badge badge-year">${escapeHtml(e.year)}</span>
+                  <span class="badge badge-cat ${catClass(e.category)}">${escapeHtml(e.category)}</span>
+                </div>
+                <div class="card-icons">
+                  <button class="icon-btn ${isDone ? 'done-active' : ''}" title="Đánh dấu đã làm" onclick="toggleDone('${e.id}')">${isDone ? '✓' : '○'}</button>
+                  <button class="icon-btn ${isFav ? 'fav-active' : ''}" title="Lưu đề thi" onclick="toggleFav('${e.id}')">${isFav ? '★' : '☆'}</button>
+                </div>
+              </div>
+              <h2 class="card-title">${escapeHtml(e.title)}</h2>
+              <div class="card-meta">
+                <span>📍 ${escapeHtml(e.province)}</span>
+                <span>📄 PDF · ${escapeHtml(e.size)}</span>
+              </div>
+              <div class="card-file">${escapeHtml(e.filename)}</div>
+            </div>
+            <div class="card-actions">
+              <button class="btn-primary" onclick="openModal('${e.id}')">👁 Xem đề trên Drive</button>
+              <a class="btn-dl" href="${driveDownloadUrl(e.id)}" target="_blank" rel="noopener" title="Tải PDF về máy">↓ Tải</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.toggleDone = function(id) {
+      if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+      saveState();
+      if (activeExam && activeExam.id === id) syncModalDone();
+      render();
+    };
+
+    window.toggleFav = function(id) {
+      if (favSet.has(id)) favSet.delete(id); else favSet.add(id);
+      saveState();
+      render();
+    };
+
+    function syncModalDone() {
+      const btn = document.getElementById('modalDoneBtn');
+      if (activeExam && doneSet.has(activeExam.id)) {
+        btn.classList.add('done-active');
+        btn.textContent = '✓ Đã làm xong';
+      } else {
+        btn.classList.remove('done-active');
+        btn.textContent = '✓ Đánh dấu đã làm';
+      }
+    }
+
+    window.openModal = function(id) {
+      const e = EXAMS.find(x => x.id === id);
+      if (!e) return;
+      activeExam = e;
+      document.getElementById('modalBadges').innerHTML =
+        '<span class="badge badge-year">' + escapeHtml(e.year) + '</span>' +
+        '<span class="badge badge-cat ' + catClass(e.category) + '">' + escapeHtml(e.category) + '</span>' +
+        '<span class="badge" style="background:#f1f5f9;color:#475569">PDF · ' + escapeHtml(e.size) + '</span>';
+      document.getElementById('modalTitle').textContent = e.title;
+      document.getElementById('modalFile').textContent = e.filename;
+      document.getElementById('modalOpenBtn').href = driveViewUrl(e.id);
+      document.getElementById('modalDlBtn').href = driveDownloadUrl(e.id);
+      document.getElementById('modalIframe').src = drivePreviewUrl(e.id);
+      syncModalDone();
+      document.getElementById('modalBackdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      document.getElementById('modalIframe').src = '';
+      document.body.style.overflow = '';
+      activeExam = null;
+    }
+
+    document.getElementById('modalCloseBtn').onclick = closeModal;
+    document.getElementById('modalDoneBtn').onclick = () => { if (activeExam) toggleDone(activeExam.id); };
+    document.getElementById('modalBackdrop').onclick = (ev) => {
+      if (ev.target.id === 'modalBackdrop') closeModal();
+    };
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') closeModal();
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    searchInput.addEventListener('input', () => {
+      clearSearch.style.display = searchInput.value ? 'block' : 'none';
+      render();
+    });
+    clearSearch.onclick = () => {
+      searchInput.value = '';
+      clearSearch.style.display = 'none';
+      render();
+    };
+
+    ['provinceFilter','yearFilter','catFilter','progressFilter','sortFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        render();
+      });
+    });
+
+    document.getElementById('resetBtn').onclick = () => {
+      searchInput.value = '';
+      clearSearch.style.display = 'none';
+      ['provinceFilter','yearFilter','catFilter','progressFilter'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('sortFilter').value = 'newest';
+      document.querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+      render();
+    };
+
+    populateFilters();
+    saveState();
+    render();
+  </script>
+</body>
+</html>
